@@ -4,12 +4,11 @@
 
 ![Shell Script](https://img.shields.io/badge/Shell-Bash-121011?style=for-the-badge&logo=gnu-bash&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Active-brightgreen?style=for-the-badge)
 
 **Hausaufgabe zu Git-Branches, Merge, Rebase und einem Bash-Support-Tool**
 
-[📋 Thema](#-thema) • [⚙️ Installation](#-installation) • [📖 Verwendung](#-verwendung) • [🔧 Git-Befehle](#-verwendete-git-befehle) • [❓ FAQ](#-häufig-gestellte-fragen)
+[📋 Thema](#-thema) • [⚙️ Installation](#-installation) • [📖 Verwendung](#-verwendung) • [🔧 Git-Befehle](#-verwendete-git-befehle) • [❓ Theorie](#-theoriefragen)
 
 </div>
 
@@ -17,16 +16,16 @@
 
 ## 📋 Thema
 
-Dieses Repository enthält ein kleines **Bash-Skript für einfache Aufgaben im IT-Support**. Das Skript begrüßt den Benutzer mit seinem Namen und bietet ein interaktives Menü, mit dem folgende Systeminformationen angezeigt werden können:
+Dieses Repository enthält ein kleines **Bash-Skript für einfache Aufgaben im IT-Support**. Das Skript begrüßt den Benutzer mit seinem Namen und bietet ein Menü mit folgenden Aktionen:
 
-- 📊 Systemauslastung und Speichernutzung
-- 👥 Aktive Benutzer im System
-- 📅 Systemzeitinformationen
+- 💻 Systeminformationen mit `uname -a` anzeigen
+- 💾 Speicherplatz mit `df -h` prüfen
+- 🚪 Programm beenden
 
 Es ist eine praktische Übung zu den folgenden Git-Konzepten:
 - 🌿 Branches erstellen und wechseln
 - 🔀 Merging von Branches
-- 📝 Rebase-Operationen
+- 📝 Theoretischer Vergleich von Merge und Rebase
 - ⚠️ Merge-Konflikte verstehen und lösen
 
 ---
@@ -64,30 +63,31 @@ chmod +x support_tool.sh
 1. Das Skript fragt nach Ihrem **Namen** 👤
 2. Es begrüßt Sie persönlich 👋
 3. Ein **Menü mit 3 Optionen** wird angezeigt:
-   - **Option 1**: Systemauslastung anzeigen
-   - **Option 2**: Aktive Benutzer anzeigen
-   - **Option 3**: Systemzeit anzeigen
+   - **Option 1**: Systeminformationen anzeigen
+   - **Option 2**: Speicherplatz prüfen
+   - **Option 3**: Programm beenden
 
 ### Beispiel
 ```
-🔧 IT-Support Tool
-━━━━━━━━━━━━━━━━━━━━━
+IT Support Tool
+===============
+Dieses Skript hilft bei einfachen Support-Aufgaben.
 Bitte geben Sie Ihren Namen ein: Max
-Hallo, Max! 👋
+Hallo Max, willkommen im IT Support Tool.
 
-Bitte wählen Sie eine Option:
-1) Systemauslastung
-2) Aktive Benutzer
-3) Systemzeit
-4) Beenden
+Bitte wählen Sie eine Aufgabe:
+1) Systeminformationen anzeigen
+2) Speicherplatz prüfen
+3) Programm beenden
 
-Ihre Wahl: 1
+Systeminformationen:
+<Ausgabe von uname -a>
 ```
 
 ### Hinweise
-- ✅ Gültige Auswahlmöglichkeiten: `1`, `2`, `3`, `4`
+- ✅ Gültige Auswahlmöglichkeiten: `1`, `2`, `3`
 - ❌ Andere Eingaben führen zu einer Fehlermeldung
-- 🔁 Nach jeder Operation können Sie eine neue Aktion wählen
+- 🔁 Für eine neue Aktion wird das Skript erneut gestartet
 
 ---
 
@@ -104,27 +104,26 @@ Ihre Wahl: 1
 | `git branch` | 🌿 Branches anzeigen und verwalten |
 | `git checkout` | 🔄 Zwischen Branches wechseln oder neue erstellen |
 | `git merge` | 🔀 Änderungen eines Branches zusammenführen |
-| `git rebase` | 📝 Commits auf neuen Ausgangspunkt setzen |
 
 ---
 
-## ❓ Häufig Gestellte Fragen
+## ❓ Theoriefragen
 
 ### 1. Was ist ein Merge-Konflikt?
 
 Ein **Merge-Konflikt** entsteht, wenn Git Änderungen aus verschiedenen Branches nicht automatisch zusammenführen kann. Git hält den Merge an und verlangt, dass ein Mensch entscheidet, welche Versionen behalten oder kombiniert werden sollen.
 
-### 2. Warum entsteht ein Merge-Konflikt bei gleichen Änderungen in derselben Datei?
+### 2. Warum entsteht ein Merge-Konflikt meistens dann, wenn zwei Branches dieselbe Stelle in derselben Datei verändert haben?
 
-Wenn zwei Branches **dieselben Zeilen unterschiedlich verändern**, kann Git nicht erkennen, welche Änderung korrekt ist. Beide Versionen sind aus Sicht von Git gültig → manuelle Entscheidung notwendig.
+Wenn zwei Branches **dieselben Zeilen unterschiedlich verändern**, kann Git nicht erkennen, welche Änderung korrekt ist. Beide Versionen sind aus Sicht von Git gültig, deshalb ist eine manuelle Entscheidung notwendig.
 
-### 3. Warum gab es in dieser Aufgabe keinen Merge-Konflikt?
+### 3. Warum haben Sie in dieser Aufgabe keinen Merge-Konflikt bekommen?
 
 Die Branches wurden in der vorgegebenen Reihenfolge erstellt und zuerst in `master` gemergt. Jeder neue Branch basierte auf dem aktuellen Stand von `master`, sodass keine widersprechenden Änderungen entstanden.
 
-### 4. Wie zeigt Git einen Merge-Konflikt an?
+### 4. Was zeigt Git in einer Datei an, wenn ein Merge-Konflikt entsteht?
 
-Git fügt spezielle **Konfliktmarkierungen** in die betroffene Datei ein:
+Git fügt spezielle **Konfliktmarkierungen** in die betroffene Datei ein. Zwischen diesen Markierungen stehen die unterschiedlichen Versionen der beiden Branches:
 
 ```
 <<<<<<< HEAD
@@ -134,7 +133,9 @@ Version aus zusammenzuführendem Branch
 >>>>>>> branch-name
 ```
 
-### 5. Schritte zur Lösung eines Merge-Konflikts
+### 5. Welche Schritte muss man grundsätzlich durchführen, um einen Merge-Konflikt sauber zu lösen?
+
+Zuerst öffnet man die betroffenen Dateien und entscheidet, welche Änderungen bleiben oder kombiniert werden sollen. Danach entfernt man die Konfliktmarkierungen und testet das Ergebnis. Abschließend markiert man die Dateien mit `git add` als gelöst und erstellt den Merge-Commit.
 
 1. 📂 Betroffene Dateien öffnen
 2. 🤔 Entscheiden: welche Änderungen behalten/kombinieren?
@@ -143,18 +144,13 @@ Version aus zusammenzuführendem Branch
 5. 📝 Als gelöst markieren: `git add <datei>`
 6. 💾 Merge-Commit erstellen: `git commit`
 
-### 6. Warum nach Konfliktlösung nochmal testen?
+### 6. Warum sollte man nach dem Lösen eines Merge-Konflikts das Programm oder Skript noch einmal testen?
 
-Beim manuellen Zusammenführen können versehentlich:
-- Zeilen gelöscht werden ❌
-- Duplikate entstehen ❌
-- Logik beschädigt werden ❌
-
-Ein erneuter Test sichert die Funktionalität. ✅
+Beim manuellen Zusammenführen können versehentlich Zeilen gelöscht, doppelt übernommen oder falsch kombiniert werden. Ein erneuter Test zeigt, ob das Skript weiterhin korrekt funktioniert und die Lösung fachlich sinnvoll ist. ✅
 
 ### 7. Was macht `git merge`?
 
-`git merge` führt die Änderungen eines Branches in den aktuell ausgecheckten Branch ein. Bei neuen Commits in beiden Branches erstellt Git automatisch einen **Merge-Commit**.
+`git merge` führt die Änderungen eines Branches in den aktuell ausgecheckten Branch ein. Wenn beide Branches eigene neue Commits besitzen und kein Fast-forward möglich ist, erstellt Git normalerweise einen **Merge-Commit**.
 
 ```bash
 git checkout master
@@ -170,7 +166,9 @@ git checkout feature-branch
 git rebase master
 ```
 
-### 9. Unterschied zwischen `merge` und `rebase`
+### 9. Was ist der wichtigste Unterschied zwischen `merge` und `rebase`?
+
+`merge` verbindet zwei Entwicklungsverläufe und bewahrt ihre bestehende Historie. `rebase` schreibt die Commits eines Branches so um, als wären sie direkt auf dem aktuellen Ziel-Branch entstanden.
 
 | Aspekt | Merge | Rebase |
 |--------|-------|--------|
@@ -180,24 +178,21 @@ git rebase master
 | ⚠️ Risiko | Niedriger | Höher bei geteilten Branches |
 | 👥 Team | Sicherer für Zusammenarbeit | Besser für lokale Commits |
 
-### 10. Warum ist `merge` für die Sichtbarkeit besser?
+### 10. Warum bleibt bei `merge` oft besser sichtbar, wann ein Branch zusammengeführt wurde?
 
 Ein **Merge-Commit** dokumentiert ausdrücklich, wann und wie zwei Branches zusammengeführt wurden. Die Verzweigung bleibt in der Git-Historie sichtbar.
 
-### 11. Warum wirkt `rebase` sauberer?
+### 11. Warum kann `rebase` die Git-Historie sauberer aussehen lassen?
 
 Durch Rebase werden Commits **hintereinander auf eine Linie** gesetzt. Die Historie enthält weniger zusätzliche Merge-Commits und lässt sich leichter von oben nach unten lesen.
 
-### 12. Vorsicht bei `rebase` mit geteilten Branches!
+### 12. Warum sollte man mit `rebase` vorsichtig sein, wenn ein Branch bereits mit anderen geteilt wurde?
 
-Rebase verändert bestehende Commits und ihre IDs. Wenn andere bereits darauf weitergearbeitet haben:
-- 🔀 Doppelte Commits entstehen
-- ⚠️ Schwierige Konflikte
-- 🔐 Erzwungener Push nötig → potenziell gefährlich
+Rebase verändert bestehende Commits und ihre IDs. Wenn andere Personen bereits darauf weitergearbeitet haben, können doppelte Commits, schwierige Konflikte und ein erzwungener Push entstehen. Deshalb sollte Rebase möglichst nur auf lokalen, noch nicht geteilten Branches verwendet werden.
 
-**Regel: Nur auf lokalen, nicht geteilten Branches verwenden!**
+### 13. Wann würden Sie eher `merge` verwenden?
 
-### 13. Wann würde ich `merge` verwenden?
+Ich würde `merge` verwenden, wenn ein Branch bereits geteilt wurde oder die tatsächliche Entwicklungsgeschichte erhalten bleiben soll. Für die Zusammenarbeit im Team ist das oft die sicherere und nachvollziehbarere Wahl.
 
 ✅ `merge` verwenden bei:
 - 👥 Geteilten Branches
@@ -205,7 +200,9 @@ Rebase verändert bestehende Commits und ihre IDs. Wenn andere bereits darauf we
 - 🤝 Team-Zusammenarbeit
 - 🔒 Remote Branches
 
-### 14. Wann ist `rebase` sinnvoll?
+### 14. Wann könnte `rebase` sinnvoll sein?
+
+Rebase kann sinnvoll sein, um einen eigenen, noch nicht geteilten Feature-Branch auf den neuesten Stand von `master` zu bringen. So kann man lokale Commits vor dem Teilen ordnen und eine lineare Historie erzeugen.
 
 ✅ `rebase` sinnvoll bei:
 - 🔐 Lokalen, noch nicht geteilten Branches
@@ -220,8 +217,7 @@ Rebase verändert bestehende Commits und ihre IDs. Wenn andere bereits darauf we
 ```
 git-shell-hausaufgabe/
 ├── support_tool.sh      # 🔧 Hauptskript
-├── README.md            # 📖 Diese Datei
-└── .gitignore           # 🚫 Ignorierte Dateien
+└── README.md            # 📖 Diese Datei
 ```
 
 ---
@@ -267,7 +263,7 @@ Nach dieser Hausaufgabe verstehen Sie:
 
 ## 📝 Lizenz
 
-Dieses Projekt steht unter der MIT-Lizenz - siehe [LICENSE](LICENSE) für Details.
+Für dieses Übungsrepository wurde derzeit keine separate Lizenzdatei hinzugefügt.
 
 ---
 
